@@ -5,7 +5,7 @@ let
 in {
   resource.hcloud_server.mebsuta = mkHcloud {
     name = "mebsuta";
-    ssh_keys = ["\${hcloud_ssh_key.notgne2.id}"];
+    ssh_keys = [];
   };
 
   resource.aws_route53_record = lib.mapAttrs (_: lib.recursiveUpdate { ttl = "60"; }) {
