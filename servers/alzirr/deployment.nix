@@ -1,12 +1,15 @@
 { config, pkgs, lib, options, inputs, ... }:
 let
+  inherit (inputs) nixpkgs-ghc864;
   swampwalk2-profile = "/nix/var/nix/profiles/per-user/deploy/swampwalk2";
   swampwalk2-frontend-profile = "/nix/var/nix/profiles/per-user/deploy/swampwalk2-frontend";
 in
 {
   nix.nixPath = options.nix.nixPath.default ++ [ "nixpkgs-overlays=/etc/nix/overlays.nix" ];
-  environment.etc."nix/overlays.nix".source = "${./overlays.nix}";
-  nixpkgs.overlays = import ./overlays.nix;
+  environment.etc."nix/overlays.nix".text = ''
+    import ${./overlays.nix} { nixpkgs-ghc864 = ${nixpkgs-ghc864}; }
+  '';
+  nixpkgs.overlays = import ./overlays.nix { inherit nixpkgs-ghc864; };
 
   serokell-users = {
     wheelUsers = [ "sweater" "lierdakil" ];

@@ -12,19 +12,21 @@
       flake = false;
     };
     composition-c4.url = "github:fossar/composition-c4";
-    subspace = {
-      url = "github:serokell/subspace";
-      # subspace fails with
-      # subspace-start: line 11: 1607212 Bad system call         (core dumped)
-      # with newer nixpkgs
-      # inputs.nixpkgs.follows = "nixpkgs";
-    };
+    subspace.url = "github:serokell/subspace";
+    # Subspace still uses buildGoPackage, which was removed from nixpkgs.
+    subspace.inputs.nixpkgs.follows = "nixpkgs-subspace";
 
     tzbot.url = "github:serokell/tzbot";
-
     tzbot.inputs.serokell-nix.follows = "serokell-nix";
 
+    serokell-nix.url = "github:serokell/serokell.nix";
     serokell-nix.inputs.nixpkgs.follows = "nixpkgs";
+    nixpkgs-ghc864 = {
+      url = "github:NixOS/nixpkgs/34c7eb7545d155cc5b6f499b23a7cb1c96ab4d59";
+      flake = false;
+    };
+    nixpkgs-subspace.url = "github:NixOS/nixpkgs/7f9b6e2babf232412682c09e57ed666d8f84ac2d";
+    deploy-rs.inputs.nixpkgs.follows = "nixpkgs";
     vault-secrets.inputs.nixpkgs.follows = "nixpkgs";
 
     terranix-simple = {
@@ -52,6 +54,8 @@
         (filterAttrs (_: t: t == "directory") (readDir ./servers));
 
       system = "x86_64-linux";
+      # The pinned nixpkgs no longer supports Intel macOS.
+      supportedSystems = builtins.filter (s: s != "x86_64-darwin") flake-utils.lib.defaultSystems;
 
       mkSystem = config:
         nixosSystem {
@@ -84,7 +88,7 @@
             deploy-rs.lib.${system}.activate.nixos nixosConfig;
         }) self.nixosConfigurations;
       };
-    } // flake-utils.lib.eachDefaultSystem (system:
+    } // flake-utils.lib.eachSystem supportedSystems (system:
       let
         pkgsAllowUnfree = import nixpkgs {
           inherit system;
