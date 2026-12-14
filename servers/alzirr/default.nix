@@ -3,6 +3,8 @@
   imports = [
     ./platform.nix    # hetzner-specific configuration
     ./deployment.nix  # deployment payload
+    ./gitlab.nix
+    ../../common/rootless-docker.nix
   ];
 
   networking.hostName = "alzirr";
