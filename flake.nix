@@ -28,6 +28,7 @@
     nixpkgs-subspace.url = "github:NixOS/nixpkgs/7f9b6e2babf232412682c09e57ed666d8f84ac2d";
     deploy-rs.inputs.nixpkgs.follows = "nixpkgs";
     vault-secrets.inputs.nixpkgs.follows = "nixpkgs";
+    signal-provision.url = "git+ssh://git@github.com/serokell/signal-provision";
 
     terranix-simple = {
       url = "git+ssh://git@github.com/serokell/terranix-simple";
