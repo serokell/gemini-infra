@@ -11,6 +11,10 @@ in
     enable = true;
     avdName = "signal-test-v2";
     stateDir = "/var/lib/signal-provision";
+    admin-control = {
+      enable = true;
+      port = 8554;
+    };
     emulator = {
       cores = 2;
       memory = 2048;
