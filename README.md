@@ -72,6 +72,9 @@ and run `deploy`.
 
 You may wish to read `deploy --help` to understand how to use the tool.
 
+See the [Signal Provision HTTPS runbook](docs/signal-provision-https.md) for
+Alzirr's public API, developer access, deployment and rollback.
+
 ### Secrets
 
 Secrets are stored in Vault. Serokell employees with Admin-level access
