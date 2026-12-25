@@ -2499,11 +2499,11 @@
         "nixpkgs": "nixpkgs_9"
       },
       "locked": {
-        "lastModified": 1798201157,
-        "narHash": "sha256-HixAK4wVyoGZ8tH76hI59wzxD5yCAn/0JfOoy6gY42g=",
+        "lastModified": 1798209286,
+        "narHash": "sha256-5KaayQMDMS60nr2/9CIL+mjdUR37kH5X69hslpR6tNU=",
         "ref": "refs/heads/master",
-        "rev": "0a3361cad07644c465980bbfe192c8d48c3f7395",
-        "revCount": 8,
+        "rev": "686dc50f4592023489e99a45b2211d2523e3505d",
+        "revCount": 10,
         "type": "git",
         "url": "ssh://git@github.com/serokell/signal-provision"
       },
