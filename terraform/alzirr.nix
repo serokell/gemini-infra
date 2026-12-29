@@ -3,6 +3,13 @@ let
   inherit (pkgs.lib) mkAddressRecords;
 in {
   resource.aws_route53_record = lib.mapAttrs (_: lib.recursiveUpdate { ttl = "60"; }) {
+    signal_provision_serokell_team = {
+      zone_id = "\${data.aws_route53_zone.serokell_team.zone_id}";
+      name = "signal-provision.serokell.team";
+      type = "CNAME";
+      records = ["alzirr.\${aws_route53_zone.gemini_serokell_team.name}"];
+    };
+
     tt_serokell_io = {
       zone_id = "\${data.aws_route53_zone.serokell_io.zone_id}";
       name = "tt.serokell.io";

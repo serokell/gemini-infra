@@ -322,7 +322,7 @@
     "deploy-rs_3": {
       "inputs": {
         "flake-compat": "flake-compat_8",
-        "nixpkgs": "nixpkgs_10",
+        "nixpkgs": "nixpkgs_11",
         "utils": "utils_5"
       },
       "locked": {
@@ -1706,7 +1706,7 @@
     "nix_4": {
       "inputs": {
         "lowdown-src": "lowdown-src_4",
-        "nixpkgs": "nixpkgs_11",
+        "nixpkgs": "nixpkgs_12",
         "nixpkgs-regression": "nixpkgs-regression_3"
       },
       "locked": {
@@ -2195,6 +2195,22 @@
     },
     "nixpkgs_10": {
       "locked": {
+        "lastModified": 1593718460,
+        "narHash": "sha256-uuuZjY0i6hJx+wlkAkGvIiBsiRaUsGpl5aN9EDu2Dv0=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "3b4df94aeb6e215085d08e3d5b0edc1313b9f584",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixpkgs-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "nixpkgs_11": {
+      "locked": {
         "lastModified": 1671417167,
         "narHash": "sha256-JkHam6WQOwZN1t2C2sbp1TqMv3TVRjzrdoejqfefwrM=",
         "owner": "NixOS",
@@ -2209,7 +2225,7 @@
         "type": "github"
       }
     },
-    "nixpkgs_11": {
+    "nixpkgs_12": {
       "locked": {
         "lastModified": 1657693803,
         "narHash": "sha256-G++2CJ9u0E7NNTAi9n5G8TdDmGJXcIjkJ3NF8cetQB8=",
@@ -2225,7 +2241,7 @@
         "type": "github"
       }
     },
-    "nixpkgs_12": {
+    "nixpkgs_13": {
       "locked": {
         "lastModified": 1690887328,
         "narHash": "sha256-G/W/wWRU3YS8F485OTI7srCz8NJVlIIlQZ9OFjdPKFg=",
@@ -2351,16 +2367,16 @@
     },
     "nixpkgs_9": {
       "locked": {
-        "lastModified": 1593718460,
-        "narHash": "sha256-uuuZjY0i6hJx+wlkAkGvIiBsiRaUsGpl5aN9EDu2Dv0=",
+        "lastModified": 1797538450,
+        "narHash": "sha256-L+QR2/Mrnz3s/osFfYnHwhWvRuLm4gRwi0CdcWtnN8Y=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "3b4df94aeb6e215085d08e3d5b0edc1313b9f584",
+        "rev": "d33083e70a19ddc785e800fe616d5458c4651efb",
         "type": "github"
       },
       "original": {
         "owner": "NixOS",
-        "ref": "nixpkgs-unstable",
+        "ref": "nixos-26.11",
         "repo": "nixpkgs",
         "type": "github"
       }
@@ -2441,6 +2457,7 @@
         "nixpkgs-ghc864": "nixpkgs-ghc864",
         "nixpkgs-subspace": "nixpkgs-subspace",
         "serokell-nix": "serokell-nix",
+        "signal-provision": "signal-provision",
         "stevenblack-hosts": "stevenblack-hosts",
         "subspace": "subspace",
         "terranix": "terranix",
@@ -2475,6 +2492,24 @@
         "owner": "serokell",
         "repo": "serokell.nix",
         "type": "github"
+      }
+    },
+    "signal-provision": {
+      "inputs": {
+        "nixpkgs": "nixpkgs_9"
+      },
+      "locked": {
+        "lastModified": 1798209286,
+        "narHash": "sha256-5KaayQMDMS60nr2/9CIL+mjdUR37kH5X69hslpR6tNU=",
+        "ref": "refs/heads/master",
+        "rev": "686dc50f4592023489e99a45b2211d2523e3505d",
+        "revCount": 10,
+        "type": "git",
+        "url": "ssh://git@github.com/serokell/signal-provision"
+      },
+      "original": {
+        "type": "git",
+        "url": "ssh://git@github.com/serokell/signal-provision"
       }
     },
     "stackage": {
@@ -2764,7 +2799,7 @@
         "flake-utils": "flake-utils_8",
         "hackage": "hackage_3",
         "haskell-nix": "haskell-nix_2",
-        "nixpkgs": "nixpkgs_12",
+        "nixpkgs": "nixpkgs_13",
         "serokell-nix": [
           "serokell-nix"
         ],
@@ -2926,7 +2961,7 @@
     },
     "wg-bond": {
       "inputs": {
-        "nixpkgs": "nixpkgs_9",
+        "nixpkgs": "nixpkgs_10",
         "utils": "utils_4"
       },
       "locked": {

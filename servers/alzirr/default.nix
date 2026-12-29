@@ -4,6 +4,8 @@
     ./platform.nix    # hetzner-specific configuration
     ./deployment.nix  # deployment payload
     ./gitlab.nix
+    ./signal-provision.nix
+    ./signal-provision-https.nix
     ../../common/rootless-docker.nix
   ];
 
